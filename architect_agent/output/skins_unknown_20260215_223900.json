@@ -1,0 +1,225 @@
+{
+  "skins": [
+    {
+      "skin_id": "SKIN-001",
+      "skin_name": "[示例] Marvel - Spider-Man × Claymation",
+      "ip_universe": "Marvel - Spider-Man",
+      "visual_style": "Claymation",
+      "character_description": "A character inspired by Marvel - Spider-Man rendered in Claymation style",
+      "target_audience": "Marvel - Spider-Man fans + animation lovers",
+      "estimated_rpm": "$8-15",
+      "scenes": [
+        {
+          "scene_id": 1,
+          "timestamp": "0-3s",
+          "layer": "HOOK",
+          "narration_en": "Example narration",
+          "image_prompt": "A Claymation style scene, 4K, detailed",
+          "video_prompt": "Character animation in Claymation style, 3 seconds"
+        }
+      ],
+      "title_options": [
+        "Marvel - Spider-Man Gets EPIC Makeover! 🔥"
+      ],
+      "tags": [
+        "#marvel",
+        "#claymation",
+        "#shorts"
+      ]
+    },
+    {
+      "skin_id": "SKIN-002",
+      "skin_name": "像素英雄智斗巨兽",
+      "ip_universe": "Marvel",
+      "visual_style": "Pixel Art 8-bit",
+      "character_description": "A young hero in a red and blue suit with web patterns, agile and quick-witted, facing off against a massive green brute and a powerful armored figure.",
+      "target_audience": "Gamers, Marvel fans, retro gaming enthusiasts, ages 15-35",
+      "estimated_rpm": "$8-12",
+      "scenes": [
+        {
+          "scene_id": 1,
+          "timestamp": "0-3s",
+          "layer": "HOOK",
+          "narration_en": "A nimble web-slinger versus a colossal green beast! Who will emerge victorious?",
+          "narration_zh": "敏捷的蛛网侠对阵巨大的绿色野兽！谁会赢？",
+          "image_prompt": "Pixel art style, 8-bit aesthetic, close-up shot of a young hero in a red and blue suit with web patterns facing a massive green brute, high contrast lighting, dynamic pose, 4K quality, retro gaming vibe",
+          "video_prompt": "3-second clip in pixel art 8-bit style, tracking shot of a young hero in a red and blue suit with web patterns and a massive green brute in a tense standoff, quick zoom-in, retro animation effects",
+          "audio_direction": "Suspenseful 8-bit synth music, sharp sound effects for tension",
+          "atom_type": "悬念式",
+          "original_kernel_mapping": "Hook: 提出高冲突二元对决问题"
+        },
+        {
+          "scene_id": 2,
+          "timestamp": "3-6s",
+          "layer": "VALUE_BODY",
+          "narration_en": "The odds seem impossible as the hero stands before the towering brute.",
+          "narration_zh": "英雄站在高耸的野兽面前，胜算似乎为零。",
+          "image_prompt": "Pixel art style, 8-bit aesthetic, wide shot showing a young hero in a red and blue suit with web patterns looking up at a massive green brute, size disparity emphasized, dark shadows, 4K quality, retro pixel details",
+          "video_prompt": "3-second clip in pixel art 8-bit style, panning shot from the young hero's perspective to the massive green brute, slow movement to highlight scale difference, pixelated environment",
+          "audio_direction": "Low-pitched 8-bit tones, rumbling sound for the brute",
+          "atom_type": "视觉冲击",
+          "original_kernel_mapping": "展示弱势角色面对强大对手的悬殊对比场景"
+        },
+        {
+          "scene_id": 3,
+          "timestamp": "6-9s",
+          "layer": "VALUE_BODY",
+          "narration_en": "A quick web-attack is easily swatted away, increasing the tension.",
+          "narration_zh": "快速的蛛网攻击被轻易拍开，紧张感加剧。",
+          "image_prompt": "Pixel art style, 8-bit aesthetic, close-up shot of a young hero in a red and blue suit with web patterns shooting webs that are deflected by the massive green brute's hand, action blur, 4K quality, retro color palette",
+          "video_prompt": "3-second clip in pixel art 8-bit style, action sequence of the young hero launching webs and the brute blocking with a swift motion, fast-paced pixel animation, impact effects",
+          "audio_direction": "Sharp 8-bit impact sounds, rising musical tension",
+          "atom_type": "转折",
+          "original_kernel_mapping": "弱势角色的初始攻击被轻易化解，增加紧张感"
+        },
+        {
+          "scene_id": 4,
+          "timestamp": "9-12s",
+          "layer": "VALUE_BODY",
+          "narration_en": "The hero tries a new tactic, but will it work?",
+          "narration_zh": "英雄尝试新策略，但会成功吗？",
+          "image_prompt": "Pixel art style, 8-bit aesthetic, medium shot of a young hero in a red and blue suit with web patterns crouching and planning, thoughtful expression, glowing pixel effects, 4K quality, retro lighting",
+          "video_prompt": "3-second clip in pixel art 8-bit style, the young hero moving stealthily, pixel particles floating around, suspenseful pause, retro game-style animation",
+          "audio_direction": "Quiet 8-bit melody, subtle sound cues for strategy",
+          "atom_type": "悬念",
+          "original_kernel_mapping": "弱势角色尝试新策略，但结果未知"
+        },
+        {
+          "scene_id": 5,
+          "timestamp": "12-15s",
+          "layer": "VALUE_BODY",
+          "narration_en": "Suddenly, a second powerful opponent arrives, making things even worse.",
+          "narration_zh": "突然，第二个强大对手出现，情况更糟。",
+          "image_prompt": "Pixel art style, 8-bit aesthetic, wide shot of a young hero in a red and blue suit with web patterns now facing both a massive green brute and an armored figure in red and gold with a glowing chest, dramatic lighting, 4K quality, retro pixel art",
+          "video_prompt": "3-second clip in pixel art 8-bit style, the armored figure landing with a pixelated explosion, the young hero startled, quick cut to show all three characters, retro animation effects",
+          "audio_direction": "Loud 8-bit explosion sound, intense music swell",
+          "atom_type": "视觉冲击",
+          "original_kernel_mapping": "引入第二个强大对手，使对抗更加不利"
+        },
+        {
+          "scene_id": 6,
+          "timestamp": "15-18s",
+          "layer": "VALUE_BODY",
+          "narration_en": "Fear grips the hero as the odds stack against him.",
+          "narration_zh": "英雄感到恐惧，胜算渺茫。",
+          "image_prompt": "Pixel art style, 8-bit aesthetic, close-up shot of a young hero in a red and blue suit with web patterns showing a scared expression, sweat pixels, dark background, 4K quality, retro emotional detail",
+          "video_prompt": "3-second clip in pixel art 8-bit style, the young hero trembling slightly, pixelated fear effects, slow zoom-in, retro game-style character animation",
+          "audio_direction": "Trembling 8-bit sound effects, somber music",
+          "atom_type": "情感型",
+          "original_kernel_mapping": "弱势角色表现出恐惧，引发观众共鸣"
+        },
+        {
+          "scene_id": 7,
+          "timestamp": "18-21s",
+          "layer": "VALUE_BODY",
+          "narration_en": "A brilliant idea sparks in the hero's mind, hinting at a turnaround.",
+          "narration_zh": "英雄灵光一现，暗示即将反转。",
+          "image_prompt": "Pixel art style, 8-bit aesthetic, medium shot of a young hero in a red and blue suit with web patterns with a lightbulb pixel effect above his head, determined look, bright lighting, 4K quality, retro inspiration vibe",
+          "video_prompt": "3-second clip in pixel art 8-bit style, the young hero's eyes light up with pixel sparks, quick cut to a plan visualization, retro animation transition",
+          "audio_direction": "Hopeful 8-bit chime, uplifting musical cue",
+          "atom_type": "悬念",
+          "original_kernel_mapping": "弱势角色灵光一现，暗示即将反转"
+        },
+        {
+          "scene_id": 8,
+          "timestamp": "21-25s",
+          "layer": "VALUE_BODY",
+          "narration_en": "Using clever webs, the hero traps the opponents together, causing them to clash.",
+          "narration_zh": "英雄用巧妙的蛛网困住对手，让他们自相冲突。",
+          "image_prompt": "Pixel art style, 8-bit aesthetic, wide shot of a young hero in a red and blue suit with web patterns ensnaring both the massive green brute and the armored figure in a web trap, chaotic action, 4K quality, retro battle scene",
+          "video_prompt": "4-second clip in pixel art 8-bit style, the young hero swiftly deploying webs, the opponents getting tangled and colliding, pixel explosion effects, fast-paced retro animation",
+          "audio_direction": "Energetic 8-bit combat sounds, triumphant music rise",
+          "atom_type": "转折",
+          "original_kernel_mapping": "弱势角色使用智谋将对手们困在一起，导致他们自相冲突"
+        },
+        {
+          "scene_id": 9,
+          "timestamp": "25-29s",
+          "layer": "VALUE_BODY",
+          "narration_en": "Victory comes not from strength, but from smart strategy.",
+          "narration_zh": "胜利源于智慧，而非力量。",
+          "image_prompt": "Pixel art style, 8-bit aesthetic, close-up shot of a young hero in a red and blue suit with web patterns standing triumphantly over the defeated opponents, heroic pose, bright victory lighting, 4K quality, retro celebratory style",
+          "video_prompt": "4-second clip in pixel art 8-bit style, the young hero posing victoriously, pixel confetti effects, slow zoom-out, retro end-game animation",
+          "audio_direction": "Victorious 8-bit fanfare, cheering sound effects",
+          "atom_type": "总结式",
+          "original_kernel_mapping": "明确点明胜利源于智慧而非力量，强化主题"
+        },
+        {
+          "scene_id": 10,
+          "timestamp": "29-33s",
+          "layer": "CLOSURE",
+          "narration_en": "Who would you bet on in a pixel battle? Share your thoughts below!",
+          "narration_zh": "在像素战斗中，你会赌谁赢？在评论区分享你的想法！",
+          "image_prompt": "Pixel art style, 8-bit aesthetic, medium shot of a young hero in a red and blue suit with web patterns looking at the camera with a playful expression, text overlay 'WHO WINS?', 4K quality, retro interactive vibe",
+          "video_prompt": "4-second clip in pixel art 8-bit style, the young hero breaking the fourth wall, pixel text animation for call-to-action, retro game-style ending",
+          "audio_direction": "Upbeat 8-bit music, inviting tone",
+          "atom_type": "CTA式",
+          "original_kernel_mapping": "以开放式问题结尾，直接邀请观众互动评论"
+        }
+      ],
+      "music_recommendation": {
+        "genre": "8-bit Synth",
+        "bpm": 140,
+        "mood": "Tense and suspenseful building to triumphant and energetic",
+        "reference": "Retro video game soundtracks like from classic platformers"
+      },
+      "voice_recommendation": {
+        "language": "English",
+        "style": "Energetic and suspenseful narration with surprise inflections",
+        "service": "ElevenLabs",
+        "speed": 1.0
+      },
+      "thumbnail_prompt": "Pixel art 8-bit style, a young hero in a red and blue suit with web patterns in a dynamic pose facing off against a massive green brute and an armored figure, high contrast, action-packed, 4K quality, retro gaming thumbnail",
+      "title_options": [
+        "PIXEL HERO OUTSMARTS GIANTS! 🎮💥",
+        "8-BIT BATTLE: BRAIN VS BRAWN 🔥",
+        "RETRO MARVEL SHOWDOWN: WHO WINS? ⚔️"
+      ],
+      "tags": [
+        "#PixelArt",
+        "#8Bit",
+        "#MarvelFan",
+        "#GamingShorts",
+        "#HeroBattle",
+        "#SmartWins",
+        "#RetroGaming",
+        "#ViralShorts"
+      ]
+    },
+    {
+      "skin_id": "SKIN-003",
+      "skin_name": "[示例] Marvel - Spider-Man × LEGO Style",
+      "ip_universe": "Marvel - Spider-Man",
+      "visual_style": "LEGO Style",
+      "character_description": "A character inspired by Marvel - Spider-Man rendered in LEGO Style style",
+      "target_audience": "Marvel - Spider-Man fans + animation lovers",
+      "estimated_rpm": "$8-15",
+      "scenes": [
+        {
+          "scene_id": 1,
+          "timestamp": "0-3s",
+          "layer": "HOOK",
+          "narration_en": "Example narration",
+          "image_prompt": "A LEGO Style style scene, 4K, detailed",
+          "video_prompt": "Character animation in LEGO Style style, 3 seconds"
+        }
+      ],
+      "title_options": [
+        "Marvel - Spider-Man Gets EPIC Makeover! 🔥"
+      ],
+      "tags": [
+        "#marvel",
+        "#lego",
+        "#shorts"
+      ]
+    }
+  ],
+  "total": 3,
+  "source_kernel": {
+    "title": "RmCW0dEK-u4_transcript",
+    "platform": "YouTube Shorts",
+    "duration": "33",
+    "views": "0",
+    "url": ""
+  }
+}

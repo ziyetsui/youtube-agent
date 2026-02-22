@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-02-22T21:13:43.778306",
+  "model": "sora-2-pro-storyboard",
+  "skin_id": "SKIN-003",
+  "skin_name": "[示例] Marvel - Spider-Man × LEGO Style",
+  "ip_universe": "Marvel - Spider-Man",
+  "visual_style": "LEGO Style",
+  "title_options": [
+    "Marvel - Spider-Man Gets EPIC Makeover! 🔥"
+  ],
+  "tags": [
+    "#marvel",
+    "#lego",
+    "#shorts"
+  ],
+  "stats": {
+    "total_scenes": 1,
+    "success": 0,
+    "failed": 1
+  },
+  "scenes": [
+    {
+      "scene_id": 1,
+      "layer": "HOOK",
+      "timestamp": "0-3s",
+      "video_prompt": "Narration: \"Example narration\". Character animation in LEGO Style style, 3 seconds",
+      "local_video": null,
+      "status": "failed"
+    }
+  ]
+}

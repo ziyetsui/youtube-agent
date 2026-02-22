@@ -1,0 +1,107 @@
+# ═══════════════════════════════════════════════════
+# 📡 Scout Agent 配置文件
+# ═══════════════════════════════════════════════════
+
+# ── API 密钥 ───────────────────────────────────────
+api_keys:
+  youtube_data_api: ""        # Google Cloud Console 获取
+  deepseek_api_key: ""           # DeepSeek 平台获取
+  # anthropic_api_key: ""   # 可选: Claude API
+  feishu_webhook_url: ""
+
+# ── LLM 配置 ──────────────────────────────────────
+llm:
+  provider: ""
+  model: ""          # DeepSeek V3 (性价比极高, ¥1/百万Token)
+  base_url: ""  # DeepSeek OpenAI兼容端点
+  temperature: 0.3                # 低温度 = 更稳定的分析
+  max_tokens: 4000
+
+# ── 监控关键词池 ──────────────────────────────────
+keywords:
+  # 一级: IP宇宙 (高流量角色/品牌)
+  ip_universe:
+    - group: ""
+      keywords: ["Marvel", "Spider-Man", "Batman", "Deadpool", "Iron Man", "Superman", "Avengers"]
+    - group: ""
+      keywords: ["Messi", "Ronaldo", "Neymar", "Mbappé", "NBA", "LeBron", "FIFA"]
+    - group: ""
+      keywords: ["Harry Potter", "Star Wars", "Lord of the Rings", "Pokemon", "Dragon Ball"]
+    - group: ""
+      keywords: ["Disney", "Pixar", "Studio Ghibli", "Minecraft", "Fortnite", "GTA", "Mario"]
+    - group: ""
+      keywords: ["Taylor Swift", "BTS", "K-pop", "Blackpink", "Bad Bunny"]
+    - group: "" 
+      keywords: ["Squid Game", "Wednesday", "One Piece", "Demon Slayer", "Jujutsu Kaisen"]
+    - group: ""
+      keywords: ["Cat", "Dog", "Monkey", "Hamster", "Kitten", "Puppy"]
+
+  # 二级: 视觉风格 (AI可生成的风格)
+  visual_styles:
+    - group: ""
+      keywords: ["Claymation", "Clay Animation", "LEGO", "Paper Craft", "Felt Art", "Knitted"]
+    - group: ""
+      keywords: ["Pixel Art", "8-bit", "Watercolor", "Oil Painting", "Ukiyo-e", "Graffiti"]
+    - group: ""
+      keywords: ["Pixar style", "Chibi", "Kawaii", "Anime style", "Cartoon"]
+    - group: ""
+      keywords: ["Cyberpunk", "Steampunk", "Low-Poly", "Voxel Art", "Neon"]
+
+  # 三级: 内容类型 (补充搜索维度)
+  content_types:
+    - "AI animation"
+    - "AI short film"
+    - "AI generated"
+    - "satisfying"
+    - "emotional story"
+    - "funny animation"
+
+# ── 扫描规则 ──────────────────────────────────────
+scan_rules:
+  youtube:
+    # 搜索参数
+    max_results_per_query: 10       # 每个关键词组合返回的最大结果数
+    published_after_hours: 168      # 只搜索最近N小时内发布的视频 (7天)
+    min_views_threshold: 100000     # 最低播放量阈值 (100K)
+    min_view_velocity: 50000       # 最低24h播放量增速
+    order_by: ""           # 排序方式: viewCount / date / relevance
+    video_duration: ""         # short = <4min (Shorts), medium, long
+    region_code: ""               # 主要目标地区
+    
+  google_trends:
+    timeframe: ""            # 时间范围: 7天
+    geo: ""                         # 空 = 全球
+    min_interest_score: 50          # 最低热度分 (0-100)
+    request_delay_seconds: 3        # 请求间隔 (防限流)
+
+  # 组合过滤
+  combination_filter:
+    min_trend_score: 60             # IP × Style 组合最低热度分
+    max_competition_ratio: 0.7      # 竞争度上限 (0-1)
+    min_potential_rpm: 5            # 最低预估 RPM ($)
+
+# ── 热门搜索词 (直接用于YouTube搜索) ────────────
+direct_search_queries:
+  # Gary方法论: 直接搜宽泛词 + 筛选本周 + 按观看量排序
+  broad_queries:
+    - "AI animation"
+    - "funny cartoon"
+    - "emotional story animation"
+    - "satisfying art"
+    - "clay animation"
+    - "pixel art animation"
+    - "LEGO animation"
+
+# ── 输出配置 ──────────────────────────────────────
+output:
+  report_top_n: 10                  # 报告中展示的 Top N 推荐
+  detailed_analysis_top_n: 3        # 详细分析的 Top N
+  save_to_file: true                # 是否保存为本地文件
+  output_dir: ""           # 本地报告保存目录
+  push_to_feishu: true              # 是否推送到飞书
+  push_to_bitable: false            # 是否写入飞书多维表格 (需额外配置)
+
+# ── 定时任务 ──────────────────────────────────────
+schedule:
+  cron: ""                 # 每天早上8:00 (UTC+8)
+  timezone: ""

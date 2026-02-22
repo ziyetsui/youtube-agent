@@ -1,0 +1,19 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+.env
+.env.local
+.gemini/
+*.log
+tmp/
+temp/
+config.yaml
+# Large media files (optional, remove if you want to include them)
+# *.jpg
+# *.png
+# *.mp4

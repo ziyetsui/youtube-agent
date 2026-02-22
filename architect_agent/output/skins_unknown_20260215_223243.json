@@ -1,0 +1,93 @@
+{
+  "skins": [
+    {
+      "skin_id": "SKIN-001",
+      "skin_name": "[示例] Marvel - Spider-Man × Claymation",
+      "ip_universe": "Marvel - Spider-Man",
+      "visual_style": "Claymation",
+      "character_description": "A character inspired by Marvel - Spider-Man rendered in Claymation style",
+      "target_audience": "Marvel - Spider-Man fans + animation lovers",
+      "estimated_rpm": "$8-15",
+      "scenes": [
+        {
+          "scene_id": 1,
+          "timestamp": "0-3s",
+          "layer": "HOOK",
+          "narration_en": "Example narration",
+          "image_prompt": "A Claymation style scene, 4K, detailed",
+          "video_prompt": "Character animation in Claymation style, 3 seconds"
+        }
+      ],
+      "title_options": [
+        "Marvel - Spider-Man Gets EPIC Makeover! 🔥"
+      ],
+      "tags": [
+        "#marvel",
+        "#claymation",
+        "#shorts"
+      ]
+    },
+    {
+      "skin_id": "SKIN-002",
+      "skin_name": "[示例] Marvel - Spider-Man × Pixel Art 8-bit",
+      "ip_universe": "Marvel - Spider-Man",
+      "visual_style": "Pixel Art 8-bit",
+      "character_description": "A character inspired by Marvel - Spider-Man rendered in Pixel Art 8-bit style",
+      "target_audience": "Marvel - Spider-Man fans + animation lovers",
+      "estimated_rpm": "$8-15",
+      "scenes": [
+        {
+          "scene_id": 1,
+          "timestamp": "0-3s",
+          "layer": "HOOK",
+          "narration_en": "Example narration",
+          "image_prompt": "A Pixel Art 8-bit style scene, 4K, detailed",
+          "video_prompt": "Character animation in Pixel Art 8-bit style, 3 seconds"
+        }
+      ],
+      "title_options": [
+        "Marvel - Spider-Man Gets EPIC Makeover! 🔥"
+      ],
+      "tags": [
+        "#marvel",
+        "#pixel",
+        "#shorts"
+      ]
+    },
+    {
+      "skin_id": "SKIN-003",
+      "skin_name": "[示例] Marvel - Spider-Man × LEGO Style",
+      "ip_universe": "Marvel - Spider-Man",
+      "visual_style": "LEGO Style",
+      "character_description": "A character inspired by Marvel - Spider-Man rendered in LEGO Style style",
+      "target_audience": "Marvel - Spider-Man fans + animation lovers",
+      "estimated_rpm": "$8-15",
+      "scenes": [
+        {
+          "scene_id": 1,
+          "timestamp": "0-3s",
+          "layer": "HOOK",
+          "narration_en": "Example narration",
+          "image_prompt": "A LEGO Style style scene, 4K, detailed",
+          "video_prompt": "Character animation in LEGO Style style, 3 seconds"
+        }
+      ],
+      "title_options": [
+        "Marvel - Spider-Man Gets EPIC Makeover! 🔥"
+      ],
+      "tags": [
+        "#marvel",
+        "#lego",
+        "#shorts"
+      ]
+    }
+  ],
+  "total": 3,
+  "source_kernel": {
+    "title": "RmCW0dEK-u4_transcript",
+    "platform": "YouTube Shorts",
+    "duration": "33",
+    "views": "0",
+    "url": ""
+  }
+}

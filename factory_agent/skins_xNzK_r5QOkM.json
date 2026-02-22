@@ -1,0 +1,68 @@
+{
+    "skins": [
+        {
+            "skin_id": "SKIN-001",
+            "skin_name": "超级英雄格斗 - 巅峰对决",
+            "ip_universe": "Marvel x Real World",
+            "visual_style": "Hyper-realistic 3D cinematic fighting game",
+            "character_description": "Three fighters in superhero costumes in a stadium arena, realistic CGI style",
+            "target_audience": "Action & superhero fans",
+            "estimated_rpm": "$10-18",
+            "scenes": [
+                {
+                    "scene_id": 1,
+                    "timestamp": "0-5s",
+                    "layer": "HOOK",
+                    "narration_zh": "巅峰对决：钢铁侠内塔尼亚胡率先发难！",
+                    "narration_en": "Ultimate showdown: Iron Man Netanyahu strikes first!",
+                    "image_prompt": "Hyper-realistic 3D cinematic wide shot, two superheroes in a stadium arena, one in red gold Iron Man armor with glowing arc reactor performs a flying kick at a figure in black clerical robes, second hero in Captain America suit stands guard with shield, dramatic stadium lighting with flags in background, 4K photorealistic CGI",
+                    "video_prompt": "Fixed camera wide shot, a fighter in red and gold Iron Man armor with glowing chest reactor performs a high flying kick hitting an opponent in black robes in the chest while a second fighter in a blue Captain America suit stands guard on the left with a shield, Iron Man's face shows intense aggression, indoor sports arena with blurred crowd and international flags in background, hyper-realistic 3D cinematic CGI style, 4K detail. Front 2 seconds: Iron Man leaps into the air with thruster particle effects. Back 3 seconds: He connects the kick and lands in a crouched superhero landing pose. 视频画面连贯，流畅，符合现实运动规则，不要出现其他角色，保持角色表情自然真实",
+                    "audio_direction": "Dramatic orchestral hit, crowd reaction SFX"
+                },
+                {
+                    "scene_id": 2,
+                    "timestamp": "5-10s",
+                    "layer": "VALUE",
+                    "narration_zh": "美队特朗普接力进攻，盾牌重击！",
+                    "narration_en": "Captain America takes the relay, shield bash!",
+                    "image_prompt": "Hyper-realistic 3D medium tracking shot, fighter in blue Captain America suit with star emblem repeatedly bashes a circular shield against an opponent in black robes, sparks fly on impact, the opponent stumbles back defensively, stadium arena background, cinematic fighting lighting",
+                    "video_prompt": "Tracking camera medium shot, a fighter in blue Captain America suit with star emblem and circular vibranium shield performs rapid repeated shield bashes and fist combinations against an opponent in black clerical robes, attacker's face shows shouting intense effort, defender stumbles back trying to parry, bright sparks fly on each shield impact, stadium ring background with cheering crowd blur, hyper-realistic cinematic CGI fighting style. Front 3 seconds: Rapid shield bashes to the torso in quick succession. Back 2 seconds: A powerful right-hand cross punch that forces the opponent to the edge of the frame. 视频画面连贯，流畅，符合现实运动规则，不要出现其他角色，保持角色表情自然真实",
+                    "audio_direction": "Heavy impact SFX, crowd gasping"
+                },
+                {
+                    "scene_id": 3,
+                    "timestamp": "10-15s",
+                    "layer": "CLOSURE",
+                    "narration_zh": "反转！回旋踢双杀对手！",
+                    "narration_en": "Reversal! Spinning kick takes down both opponents!",
+                    "image_prompt": "Hyper-realistic 3D fixed camera medium shot, fighter in black robes performs a powerful 360 degree spinning kick knocking both armored opponents to the ground simultaneously, fighter lands in a stable martial arts stance with stern expression, two fallen heroes in superhero suits on the ground, dramatic stadium lighting",
+                    "video_prompt": "Fixed camera medium shot, a fighter in black clerical robes performs a powerful 360-degree spinning roundhouse kick that connects with a fighter in blue Captain America suit knocking him to the ground first, the spinning momentum continues to kick a fighter in red gold Iron Man armor causing him to slide across the arena floor, the kicker lands firmly in a wide martial arts ready stance with a stern determined expression, both armored opponents look defeated on the ground struggling to rise, distant cheering crowd in the background. Front 2 seconds: The spinning kick motion connects with the first then second opponent in sequence. Back 3 seconds: The winner stands tall in victory pose while the others slowly try to get up. 视频画面连贯，流畅，符合现实运动规则，不要出现其他角色，保持角色表情自然真实",
+                    "audio_direction": "Dramatic music sting, crowd eruption"
+                }
+            ],
+            "thumbnail_prompt": "Hyper-realistic 3D cinematic composition, three fighters frozen in a triangle formation, center fighter in black robes performing a spinning kick, left fighter in Iron Man armor and right fighter in Captain America suit both reacting, dramatic stadium lighting, 4K photorealistic CGI, YouTube Shorts thumbnail 9:16",
+            "title_options": [
+                "WHO WINS THIS SUPERHERO BATTLE?! 🔥💥",
+                "EPIC SHOWDOWN: CAPTAIN AMERICA VS IRON MAN VS MYSTERY FIGHTER 😱",
+                "The ULTIMATE Power Battle You NEVER Expected! ⚡"
+            ],
+            "tags": [
+                "#shorts",
+                "#superhero",
+                "#ironman",
+                "#captainamerica",
+                "#epicbattle",
+                "#animation",
+                "#3d"
+            ]
+        }
+    ],
+    "total": 1,
+    "source_kernel": {
+        "title": "xNzK_r5QOkM",
+        "platform": "YouTube Shorts",
+        "duration": "15",
+        "views": "viral",
+        "url": "https://www.youtube.com/shorts/xNzK_r5QOkM"
+    }
+}

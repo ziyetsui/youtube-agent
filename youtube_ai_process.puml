@@ -1,0 +1,49 @@
+@startuml 
+!theme plain
+skinparam backgroundColor #FEFEFE
+skinparam activityBackgroundColor #E3F2FD
+skinparam activityBorderColor #1976D2
+skinparam activityFontSize 14
+
+|Al创作者|
+start
+:市场调研;
+split
+    :寻找"好形式" (Niches);
+    note right
+        Google Trends
+        YouTube Search: "High Views"
+        e.g., Squid Game, Pets
+    end note
+    :选择热门IP/话题;
+split again
+    :寻找"好脚本" (Content);
+    note right
+        对标真人博主，寻找情感共鸣
+        情绪脑 + 逻辑脑
+        冲突与损失厌恶
+    end note
+    :解构优秀脚本内核;
+end split
+
+:内容生产 (AI + RPA);
+partition "Scale Process" {
+  :应用"矩阵策略";
+  note right
+    1 Script x 40 Skins
+    Reuse core script with new forms
+  end note
+  :AI生成素材 (Image/Video);
+  :RPA自动剪辑/合成;
+}
+
+:视频发布;
+if (High Views?) then (Yes)
+  :Ad Revenue (RPM);
+  :Scale Up (New Accounts/Niches);
+else (No)
+  :Refine "Skin" or Optimize Script;
+endif
+
+stop
+@enduml

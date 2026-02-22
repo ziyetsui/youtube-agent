@@ -1,0 +1,57 @@
+{
+  "text": "Spiderman vs Hulk! Who will win? Look at this, Spider-Man faces the giant green Hulk! He shoots his web but Hulk just rips it apart! Spider-Man tries again from above! But wait, the Red Hulk appears! Now it is two against one! Spider-Man looks scared... But then he gets an idea! He webs them together! The two Hulks crash into each other! Spider-Man wins with his brain, not his muscles! Who do you think would really win? Comment below!",
+  "segments": [
+    {
+      "start": 0,
+      "end": 2.5,
+      "text": "Spiderman vs Hulk! Who will win?"
+    },
+    {
+      "start": 2.5,
+      "end": 6.0,
+      "text": "Look at this, Spider-Man faces the giant green Hulk!"
+    },
+    {
+      "start": 6.0,
+      "end": 9.0,
+      "text": "He shoots his web but Hulk just rips it apart!"
+    },
+    {
+      "start": 9.0,
+      "end": 12.0,
+      "text": "Spider-Man tries again from above!"
+    },
+    {
+      "start": 12.0,
+      "end": 15.0,
+      "text": "But wait, the Red Hulk appears!"
+    },
+    {
+      "start": 15.0,
+      "end": 18.0,
+      "text": "Now it is two against one! Spider-Man looks scared..."
+    },
+    {
+      "start": 18.0,
+      "end": 21.0,
+      "text": "But then he gets an idea!"
+    },
+    {
+      "start": 21.0,
+      "end": 25.0,
+      "text": "He webs them together! The two Hulks crash into each other!"
+    },
+    {
+      "start": 25.0,
+      "end": 29.0,
+      "text": "Spider-Man wins with his brain, not his muscles!"
+    },
+    {
+      "start": 29.0,
+      "end": 33.0,
+      "text": "Who do you think would really win? Comment below!"
+    }
+  ],
+  "language": "en",
+  "source": "manual_recreation"
+}

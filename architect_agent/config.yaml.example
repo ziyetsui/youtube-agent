@@ -1,0 +1,102 @@
+# ═══════════════════════════════════════════════════
+# 🧠 Architect Agent 配置文件
+# 爆款解构 + 换皮裂变引擎
+# ═══════════════════════════════════════════════════
+
+# ── API 密钥 (继承 Scout Agent 配置) ─────────────
+api_keys:
+  deepseek_api_key: ""
+  # openai_api_key: ""
+  feishu_webhook_url: ""
+
+# ── LLM 配置 ──────────────────────────────────────
+llm:
+  # Part A 解构引擎 (需要深度理解能力)
+  deconstruct:
+    provider: ""
+    model: ""
+    base_url: ""
+    temperature: 0.2            # 低温度 = 更精确的解构
+    max_tokens: 4000
+
+  # Part B 换皮裂变引擎 (需要创意能力)
+  reskin:
+    provider: ""
+    model: ""
+    base_url: ""
+    temperature: 0.7            # 高温度 = 更丰富的创意
+    max_tokens: 8192            # DeepSeek 最大值
+
+# ── Whisper 转录配置 ──────────────────────────────
+whisper:
+  model: ""               # tiny / base / small / medium / large
+  language: ""           # 自动检测留空, 或指定 English / Chinese
+  output_format: ""         # json (含时间戳) / txt / srt
+
+# ── yt-dlp 下载配置 ─────────────────────────────
+download:
+  max_height: 1080              # 最大分辨率
+  output_dir: ""     # 下载目录
+  keep_video: true              # 转录后是否保留视频文件
+
+# ── 换皮裂变配置 ──────────────────────────────────
+reskin:
+  default_count: 10             # 默认生成换皮数量 (可通过参数覆盖)
+  max_count: 40                 # 最大换皮数量
+
+  # IP 宇宙优先级 (按 Scout Agent 推荐 + RPM 排序)
+  ip_priority:
+    - "Marvel - Spider-Man"
+    - "Marvel - Deadpool"
+    - "Marvel - Iron Man"
+    - "Pokemon"
+    - "Dragon Ball"
+    - "Disney - Pixar Characters"
+    - "One Piece"
+    - "Harry Potter"
+    - "Minecraft"
+    - "Football - Messi"
+    - "Football - Ronaldo"
+    - "NBA - LeBron"
+    - "Star Wars"
+    - "Studio Ghibli"
+    - "Cat / Kitten"
+    - "Dog / Puppy"
+    - "Mario"
+    - "Taylor Swift"
+
+  # 视觉风格优先级 (按 Scout Agent 推荐 + RPM 排序)
+  style_priority:
+    - "Claymation"
+    - "Pixel Art 8-bit"
+    - "LEGO Style"
+    - "Chibi / Kawaii"
+    - "Watercolor"
+    - "Cyberpunk Neon"
+    - "Paper Craft"
+    - "Pixar 3D"
+    - "Steampunk"
+    - "Ukiyo-e Japanese"
+    - "Low-Poly 3D"
+    - "Graffiti / Street Art"
+    - "B&W Manga"
+    - "Retro Poster"
+
+  # 场景迁移库
+  scene_migrations:
+    - "Modern office → Medieval castle"
+    - "City street → Space station"
+    - "Classroom → Magical academy"
+    - "Kitchen → Alchemy lab"
+    - "Sports field → Gladiator arena"
+    - "Bedroom → Pirate ship cabin"
+    - "Park → Enchanted forest"
+    - "Hospital → Potion brewery"
+
+# ── 输出配置 ──────────────────────────────────────
+output:
+  save_kernel: true             # 保存故事内核 JSON
+  save_skins: true              # 保存换皮结果 JSON
+  output_dir: ""        # 输出目录
+  transcripts_dir: ""  # 转录文件目录
+  push_to_feishu: true          # 推送摘要到飞书

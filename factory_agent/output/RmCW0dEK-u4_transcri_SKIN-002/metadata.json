@@ -1,0 +1,110 @@
+{
+  "generated_at": "2026-02-22T21:13:41.510444",
+  "model": "sora-2-pro-storyboard",
+  "skin_id": "SKIN-002",
+  "skin_name": "Pixel Power Clash",
+  "ip_universe": "Superhero",
+  "visual_style": "Pixel Art 8-bit",
+  "title_options": [
+    "WHO WINS THIS PIXEL BATTLE? 🎮💥",
+    "SMART VS STRONG IN 8-BIT! 🔥",
+    "RETRO HERO SHOWDOWN 🦸‍♂️⚔️"
+  ],
+  "tags": [
+    "#PixelArt",
+    "#8Bit",
+    "#Superhero",
+    "#Gaming",
+    "#WisdomWins",
+    "#RetroVibes",
+    "#ShortFilm",
+    "#Action"
+  ],
+  "stats": {
+    "total_scenes": 10,
+    "success": 0,
+    "failed": 10
+  },
+  "scenes": [
+    {
+      "scene_id": 1,
+      "layer": "HOOK",
+      "timestamp": "0-3s",
+      "video_prompt": "Narration: \"Who will win in this epic showdown?\". 8-bit pixel art animation, 3 seconds, tracking shot, the young agile hero and massive green brute stand in a pixelated cityscape, tension builds with flashing lights and dramatic camera zoom, retro sound effects",
+      "local_video": null,
+      "status": "failed"
+    },
+    {
+      "scene_id": 2,
+      "layer": "VALUE_BODY",
+      "timestamp": "3-6s",
+      "video_prompt": "Narration: \"The odds seem impossible.\". 8-bit pixel art animation, 3 seconds, wide shot, the massive green brute roars and flexes muscles while the young agile hero steps back cautiously, pixelated dust effects, retro sound effects",
+      "local_video": null,
+      "status": "failed"
+    },
+    {
+      "scene_id": 3,
+      "layer": "VALUE_BODY",
+      "timestamp": "6-9s",
+      "video_prompt": "Narration: \"His first move is easily blocked.\". 8-bit pixel art animation, 3 seconds, close-up shot, the web hits the brute's hand and dissipates into pixels, the brute laughs mockingly, retro sound effects",
+      "local_video": null,
+      "status": "failed"
+    },
+    {
+      "scene_id": 4,
+      "layer": "VALUE_BODY",
+      "timestamp": "9-12s",
+      "video_prompt": "Narration: \"He tries a new tactic, but will it work?\". 8-bit pixel art animation, 3 seconds, tracking shot, the hero swings in circles around the brute, creating a web pattern, pixelated speed lines, retro sound effects",
+      "local_video": null,
+      "status": "failed"
+    },
+    {
+      "scene_id": 5,
+      "layer": "VALUE_BODY",
+      "timestamp": "12-15s",
+      "video_prompt": "Narration: \"Another powerful foe joins the fight!\". 8-bit pixel art animation, 3 seconds, wide shot, the armored hero descends with jet boots, creating a pixelated shockwave, the young agile hero looks overwhelmed, retro sound effects",
+      "local_video": null,
+      "status": "failed"
+    },
+    {
+      "scene_id": 6,
+      "layer": "VALUE_BODY",
+      "timestamp": "15-18s",
+      "video_prompt": "Narration: \"Fear sets in as he faces two giants.\". 8-bit pixel art animation, 3 seconds, close-up shot, the hero's expression shifts from confidence to worry, pixelated trembling effect, retro sound effects",
+      "local_video": null,
+      "status": "failed"
+    },
+    {
+      "scene_id": 7,
+      "layer": "VALUE_BODY",
+      "timestamp": "18-21s",
+      "video_prompt": "Narration: \"A brilliant idea sparks in his mind.\". 8-bit pixel art animation, 3 seconds, medium shot, the hero snaps fingers, pixelated sparkles and idea symbols float around, retro sound effects",
+      "local_video": null,
+      "status": "failed"
+    },
+    {
+      "scene_id": 8,
+      "layer": "VALUE_BODY",
+      "timestamp": "21-25s",
+      "video_prompt": "Narration: \"He uses his webs to trap them together!\". 8-bit pixel art animation, 4 seconds, wide shot, webs wrap around both foes, they struggle and hit each other, pixelated impact flashes, retro sound effects",
+      "local_video": null,
+      "status": "failed"
+    },
+    {
+      "scene_id": 9,
+      "layer": "VALUE_BODY",
+      "timestamp": "25-29s",
+      "video_prompt": "Narration: \"Wisdom triumphs over brute strength every time.\". 8-bit pixel art animation, 4 seconds, medium shot, the hero poses triumphantly while foes struggle, pixelated celebration effects, retro sound effects",
+      "local_video": null,
+      "status": "failed"
+    },
+    {
+      "scene_id": 10,
+      "layer": "CLOSURE",
+      "timestamp": "29-33s",
+      "video_prompt": "Narration: \"Who would you bet on in a pixel battle? Comment below!\". 8-bit pixel art animation, 4 seconds, close-up shot, the hero winks and text appears, pixelated sparkle effects, retro sound effects",
+      "local_video": null,
+      "status": "failed"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+    "skins": [
+        {
+            "skin_id": "SKIN-LABUBU-001",
+            "skin_name": "Labubu 摔碎鱼缸",
+            "ip_universe": "Pop Mart Art Toy",
+            "visual_style": "3D Art Toy animation style, hyper-realistic fur textures, cinematic moody lighting, rainy urban evening with warm streetlights and soft bokeh, 4K resolution.",
+            "character_description": "a small furry brown monster called Labubu with long beige-lined bunny ears, large expressive eyes, jagged teeth, a stitched 'X' scar on the left cheek, wearing a red knitted scarf",
+            "scenes": [
+                {
+                    "scene_id": 1,
+                    "timestamp": "0-3s",
+                    "layer": "HOOK",
+                    "narration_zh": "下雨天，Labubu 抱着鱼缸小心翼翼地走着。",
+                    "video_prompt": "Follow camera medium shot, a small furry brown monster called Labubu with long beige-lined bunny ears, large expressive eyes, jagged teeth, a stitched 'X' scar on the left cheek, wearing a red knitted scarf walking forward on a wet brick sidewalk while carefully holding a round glass fishbowl with two goldfish, a cyclist blurs past in the background, rainy urban alley at dusk with warm streetlights. Front 2 seconds: walking steadily with a focused expression. Back 1 second: looking startled as the bicycle zooms past closely. 视频画面连贯，流畅，符合现实运动规则，不要出现其他角色，保持角色表情自然真实"
+                },
+                {
+                    "scene_id": 2,
+                    "timestamp": "3-5s",
+                    "layer": "VALUE",
+                    "narration_zh": "啪的一声，鱼缸碎了一地，小鱼也掉出来了。",
+                    "video_prompt": "Fixed camera low-angle shot, the glass fishbowl slips from a small furry brown monster called Labubu with long beige-lined bunny ears, large expressive eyes, jagged teeth, a stitched 'X' scar on the left cheek, wearing a red knitted scarf paws and shatters on the wet pavement, water and two orange goldfish splash onto the ground among shards of glass, a small furry brown monster called Labubu with long beige-lined bunny ears, large expressive eyes, jagged teeth, a stitched 'X' scar on the left cheek, wearing a red knitted scarf freezes with a shocked and devastated expression, raindrops falling into the puddles. Front 1 second: the bowl hitting the ground. Back 1 second: slow motion splash and Labubu's horrified reaction. 视频画面连贯，流畅，符合现实运动规则，不要出现其他角色，保持角色表情自然真实"
+                },
+                {
+                    "scene_id": 3,
+                    "timestamp": "5-10s",
+                    "layer": "VALUE",
+                    "narration_zh": "它伤心地哭了，直到一双温暖的手出现。",
+                    "video_prompt": "Fixed camera close-up shot, a small furry brown monster called Labubu with long beige-lined bunny ears, large expressive eyes, jagged teeth, a stitched 'X' scar on the left cheek, wearing a red knitted scarf sits on the wet ground holding the two goldfish in its paws, large translucent tears well up and roll down its furry face, a human hand enters the frame from the top and gently pats its head, then places a new bowl filled with clean water next to it. Front 3 seconds: intense crying and trembling. Back 2 seconds: reacting to the comforting hand and the new bowl. 视频画面连贯，流畅，符合现实运动规则，不要出现其他角色，保持角色表情自然真实"
+                },
+                {
+                    "scene_id": 4,
+                    "timestamp": "10-12s",
+                    "layer": "VALUE",
+                    "narration_zh": "Labubu 决定把小鱼送回河里。",
+                    "video_prompt": "Fixed camera medium shot, a small furry brown monster called Labubu with long beige-lined bunny ears, large expressive eyes, jagged teeth, a stitched 'X' scar on the left cheek, wearing a red knitted scarf stands by a dark river at night with city lights reflecting on the water, carefully tilting the new glass fishbowl to let the two goldfish swim out into the river, a small furry brown monster called Labubu with long beige-lined bunny ears, large expressive eyes, jagged teeth, a stitched 'X' scar on the left cheek, wearing a red knitted scarf has a gentle and selfless expression, rain has turned into a light mist. Front 1 second: walking to the edge. Back 1 second: pouring the water and fish into the river. 视频画面连贯，流畅，符合现实运动规则，不要出现其他角色，保持角色表情自然真实"
+                },
+                {
+                    "scene_id": 5,
+                    "timestamp": "12-14s",
+                    "layer": "CLOSURE",
+                    "narration_zh": "送你一条鱼，别忘了点个赞哦！",
+                    "video_prompt": "Fixed camera medium shot, a small furry brown monster called Labubu with long beige-lined bunny ears, large expressive eyes, jagged teeth, a stitched 'X' scar on the left cheek, wearing a red knitted scarf turns to the camera with a bright triumphant smile, holding a cardboard sign that says 'Subscribe' with a thumbs-up icon, the background is a soft-focus nighttime cityscape. Front 1 second: turning around. Back 1 second: holding the sign steady and winking at the camera. 视频画面连贯，流畅，符合现实运动规则，不要出现其他角色，保持角色表情自然真实"
+                }
+            ],
+            "thumbnail_prompt": "3D Art Toy animation style, a small furry brown monster called Labubu with long beige-lined bunny ears, large expressive eyes, jagged teeth, a stitched 'X' scar on the left cheek, wearing a red knitted scarf holding a round glass fishbowl with two goldfish, rainy urban alley at dusk with warm streetlights.",
+            "title_options": [
+                "Labubu's Rainy Day Mishap 🥺🐟",
+                "Heartbreak and Kindness in the Rain ❤️"
+            ],
+            "tags": [
+                "#shorts",
+                "#labubu",
+                "#popmart",
+                "#arttoy",
+                "#animation",
+                "#cute",
+                "#sad",
+                "#wholesome"
+            ]
+        }
+    ],
+    "total": 1
+}

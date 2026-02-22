@@ -1,0 +1,37 @@
+{
+  "generated_at": "2026-02-22T22:24:45.315840",
+  "model": "sora-2-pro-storyboard",
+  "skin_id": "SKIN-001",
+  "skin_name": "科技蛋变身 — 婴儿变富翁",
+  "ip_universe": "Tech Expo Viral",
+  "visual_style": "Photorealistic cinematic, 4K tech expo atmosphere",
+  "title_options": [
+    "Baby goes in, MILLIONAIRE comes out! 💰🥚",
+    "This tech egg TRANSFORMS babies into RICH adults 😱",
+    "The most INSANE tech demo ever! 🤯"
+  ],
+  "tags": [
+    "#shorts",
+    "#ai",
+    "#tech",
+    "#transformation",
+    "#viral",
+    "#funny",
+    "#wow"
+  ],
+  "stats": {
+    "total_scenes": 1,
+    "success": 1,
+    "failed": 0
+  },
+  "scenes": [
+    {
+      "scene_id": 1,
+      "layer": "HOOK",
+      "timestamp": "0-3s",
+      "video_prompt": "Narration: \"Place the baby into this mysterious tech egg pod...\". Fixed camera medium-wide shot, a professional woman in a beige suit carefully lowers an infant in a blue onesie into a large glossy white egg-shaped pod. The woman leans down to kiss the baby's forehead. Background features a crowded tech exhibition hall with people filming on smartphones. Photorealistic cinematic style, 4K detail. Front 2 seconds: lowering the baby into the seat. Back 1 second: the woman kisses the baby and pulls back. 视频画面连贯，流畅，符合现实运动规则，不要出现其他角色，保持角色表情自然真实",
+      "local_video": "output/egg_transformation_SKIN-001/scene_01.mp4",
+      "status": "success"
+    }
+  ]
+}

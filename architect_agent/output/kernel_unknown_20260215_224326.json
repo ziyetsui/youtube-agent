@@ -1,0 +1,87 @@
+{
+  "source_video": {
+    "title": "RmCW0dEK-u4_transcript",
+    "platform": "YouTube Shorts",
+    "duration": "33",
+    "views": "0",
+    "url": ""
+  },
+  "story_kernel": {
+    "one_sentence_core": "一个弱势角色通过智谋在看似不可能的对抗中战胜强大对手，强调智慧胜过蛮力。",
+    "universal_theme": "#智胜强敌 #反转胜利 #英雄之旅",
+    "emotional_arc": "从好奇和紧张（弱势方被压制）到惊喜和满足（智谋反转胜利），最后引发互动讨论。",
+    "target_emotion": "惊喜与满足感"
+  },
+  "structure_blueprint": {
+    "hook": {
+      "type": "悬念式",
+      "formula": "提出一个高冲突的二元对决问题，激发好奇心和预测欲望。",
+      "duration_sec": 3,
+      "transcript_excerpt": "Spiderman vs Hulk! Who will win?",
+      "abstracted_hook": "一个弱势角色与一个强大对手的对决，谁将获胜？"
+    },
+    "value_body": [
+      {
+        "timestamp": "3-6s",
+        "atom_type": "视觉冲击",
+        "content_abstract": "展示弱势角色面对强大对手的悬殊对比场景。",
+        "dopamine_technique": "Open Loop（维持对决悬念）"
+      },
+      {
+        "timestamp": "6-9s",
+        "atom_type": "转折",
+        "content_abstract": "弱势角色的初始攻击被轻易化解，增加紧张感。",
+        "dopamine_technique": "Zeigarnik Effect（未完成感驱动继续观看）"
+      },
+      {
+        "timestamp": "9-12s",
+        "atom_type": "悬念",
+        "content_abstract": "弱势角色尝试新策略，但结果未知。",
+        "dopamine_technique": "波浪理论（制造小高潮）"
+      },
+      {
+        "timestamp": "12-15s",
+        "atom_type": "视觉冲击",
+        "content_abstract": "引入第二个强大对手，使对抗更加不利。",
+        "dopamine_technique": "惊讶反差（增加戏剧性）"
+      },
+      {
+        "timestamp": "15-18s",
+        "atom_type": "情感型",
+        "content_abstract": "弱势角色表现出恐惧，引发观众共鸣。",
+        "dopamine_technique": "情绪触发器（恐惧与紧张）"
+      },
+      {
+        "timestamp": "18-21s",
+        "atom_type": "悬念",
+        "content_abstract": "弱势角色灵光一现，暗示即将反转。",
+        "dopamine_technique": "Open Loop（预示解决方案）"
+      },
+      {
+        "timestamp": "21-25s",
+        "atom_type": "转折",
+        "content_abstract": "弱势角色使用智谋将对手们困在一起，导致他们自相冲突。",
+        "dopamine_technique": "波浪理论（达到高潮）"
+      },
+      {
+        "timestamp": "25-29s",
+        "atom_type": "总结式",
+        "content_abstract": "明确点明胜利源于智慧而非力量，强化主题。",
+        "dopamine_technique": "价值交付（知识型启示）"
+      }
+    ],
+    "closure": {
+      "type": "CTA式",
+      "formula": "以开放式问题结尾，直接邀请观众互动评论。",
+      "interaction_driver": "激发观众表达个人观点和预测，增加评论率。",
+      "loop_potential": 8
+    }
+  },
+  "production_notes": {
+    "ideal_duration": "30-35秒",
+    "total_scenes": "9",
+    "pacing": "快节奏，每3-4秒一个关键动作或转折",
+    "music_mood": "紧张悬疑配乐，在反转时转为胜利激昂",
+    "voice_style": "激昂解说风格，带有悬念和惊喜语调"
+  }
+}

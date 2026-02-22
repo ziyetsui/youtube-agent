@@ -1,0 +1,213 @@
+{
+  "skins": [
+    {
+      "skin_id": "SKIN-001",
+      "skin_name": "Claymation Marvel Underdog",
+      "ip_universe": "Marvel",
+      "visual_style": "Claymation stop-motion animation with textured clay figures, vibrant comic book colors, dynamic lighting, and exaggerated expressions",
+      "character_description": "A red and blue suited agile hero with web-slinging abilities (underdog) vs a massive green-skinned brute with super strength (powerful opponent) vs a metallic armored figure with repulsor beams (second opponent)",
+      "estimated_rpm": "$15-25",
+      "scenes": [
+        {
+          "scene_id": 1,
+          "timestamp": "0-3s",
+          "layer": "HOOK",
+          "narration_en": "A nimble web-slinger faces a colossal green titan! Who will triumph in this impossible clash?",
+          "image_prompt": "Claymation close-up of a red and blue suited hero looking determined, facing a massive green brute in a city street, dynamic low-angle shot, stop-motion texture, comic book lighting, suspenseful atmosphere",
+          "video_prompt": "Quick cuts between the agile hero and the towering green opponent, tense music builds",
+          "audio_direction": "Energetic narrator with suspenseful tone, fast-paced background music"
+        },
+        {
+          "scene_id": 2,
+          "timestamp": "3-9s",
+          "layer": "VALUE",
+          "narration_en": "The hero's webs are useless against raw power, and now a metal-clad foe joins the fray!",
+          "image_prompt": "Claymation wide shot showing the hero's web attack being shrugged off by the green brute, while a metallic armored figure descends with repulsor beams, chaotic city setting, exaggerated movements, vibrant colors",
+          "video_prompt": "Hero shoots webs, green brute breaks free, armored opponent lands dramatically, action-packed sequence",
+          "audio_direction": "Narrator voice tense, sound effects of webs snapping and metal clanking, music intensifies"
+        },
+        {
+          "scene_id": 3,
+          "timestamp": "9-18s",
+          "layer": "VALUE",
+          "narration_en": "Cornered and outmatched, the hero's fear turns to a flash of brilliant inspiration!",
+          "image_prompt": "Claymation close-up of the hero's worried face, then a lightbulb moment with sparkles, surrounded by the two powerful opponents in aggressive poses, detailed clay textures, dramatic lighting",
+          "video_prompt": "Hero looks scared, then eyes widen with an idea, quick zoom on thoughtful expression",
+          "audio_direction": "Music dips to suspenseful whisper, narrator hints at upcoming twist"
+        },
+        {
+          "scene_id": 4,
+          "timestamp": "18-25s",
+          "layer": "VALUE",
+          "narration_en": "With clever webs, he traps them together, making the giants clash in chaos!",
+          "image_prompt": "Claymation action shot of the hero slinging webs to entangle the green brute and armored foe, causing them to collide and fight each other, mid-air dynamic angle, stop-motion fluidity, vibrant explosions",
+          "video_prompt": "Hero rapidly webs opponents together, they stumble and attack each other, chaotic brawl ensues",
+          "audio_direction": "Narrator excited, triumphant music swells, crashing sound effects"
+        },
+        {
+          "scene_id": 5,
+          "timestamp": "25-33s",
+          "layer": "CLOSURE",
+          "narration_en": "Wisdom beats brute force every time! Who would you bet on in a battle of brains vs brawn?",
+          "image_prompt": "Claymation hero standing victorious over the defeated opponents, smiling confidently, city backdrop, celebratory lighting, text overlay 'Mind Over Muscle', stylized claymation finish",
+          "video_prompt": "Hero poses triumphantly, opponents groaning in background, text appears, ends with direct camera look",
+          "audio_direction": "Narrator delivers moral, upbeat music, ends with open question to viewers"
+        }
+      ],
+      "thumbnail_prompt": "Claymation thumbnail of a red and blue hero facing off against a green brute and metal opponent in a city, dynamic action pose, vibrant colors, text 'WHO WINS?', stop-motion style",
+      "title_options": [
+        "Webs vs Titans: The Smartest Win! 🔥",
+        "Claymation Clash: Brain Over Brawn!"
+      ],
+      "tags": [
+        "#claymation",
+        "#marvel",
+        "#underdog",
+        "#smartwins",
+        "#stopmotion"
+      ]
+    },
+    {
+      "skin_id": "SKIN-002",
+      "skin_name": "像素英雄智斗巨兽",
+      "ip_universe": "Marvel",
+      "visual_style": "Pixel Art 8-bit retro video game style, vibrant colors, chunky pixels, nostalgic arcade aesthetic",
+      "character_description": "Red and blue suited agile hero with web-slinging abilities vs massive green brute with super strength",
+      "estimated_rpm": "$15-25",
+      "scenes": [
+        {
+          "scene_id": 1,
+          "timestamp": "0-3s",
+          "layer": "HOOK",
+          "narration_en": "The agile web-slinger faces the unstoppable green giant - who will triumph in this impossible matchup?",
+          "image_prompt": "8-bit pixel art side view of red/blue suited hero in defensive pose facing massive green brute in urban alley, dramatic lighting, retro video game aesthetic, suspenseful atmosphere",
+          "video_prompt": "Quick cuts between hero and brute with tension-building music, text overlay: 'WHO WINS?'",
+          "audio_direction": "Suspenseful 8-bit music with dramatic stings"
+        },
+        {
+          "scene_id": 2,
+          "timestamp": "3-9s",
+          "layer": "VALUE",
+          "narration_en": "The hero's web attacks bounce harmlessly off the brute's impenetrable skin - he's completely overpowered!",
+          "image_prompt": "Pixel art close-up of web projectiles shattering against green brute's chest, hero looking shocked, impact particles, dynamic action shot",
+          "video_prompt": "Hero fires webs that disintegrate on contact, brute laughs and advances menacingly",
+          "audio_direction": "Tension rises with faster 8-bit beats and impact sounds"
+        },
+        {
+          "scene_id": 3,
+          "timestamp": "9-18s",
+          "layer": "VALUE",
+          "narration_en": "A second massive opponent arrives, trapping our hero between two unstoppable forces - all hope seems lost!",
+          "image_prompt": "8-bit wide shot showing hero cornered between two green brutes in construction site, cranes and debris, desperate situation, top-down perspective",
+          "video_prompt": "Second brute smashes through wall, hero dodges between them as they close in",
+          "audio_direction": "Intense chase music with danger cues"
+        },
+        {
+          "scene_id": 4,
+          "timestamp": "18-25s",
+          "layer": "VALUE",
+          "narration_en": "But with a brilliant flash of insight, the hero webs them together - making the giants clash against each other!",
+          "image_prompt": "Pixel art action shot of hero swinging between cranes, webbing brutes' arms together as they accidentally punch each other, clever trap, mid-action freeze frame",
+          "video_prompt": "Hero creates web net between structures, brutes get tangled and start fighting each other",
+          "audio_direction": "Music shifts to triumphant 8-bit victory theme"
+        },
+        {
+          "scene_id": 5,
+          "timestamp": "25-33s",
+          "layer": "CLOSURE",
+          "narration_en": "Brains beat brawn every time! Which underdog victory surprised you most? Comment below!",
+          "image_prompt": "8-bit victory screen showing hero standing triumphantly over tangled brutes, 'VICTORY' pixel text, wisdom over strength message, bright celebratory colors",
+          "video_prompt": "Hero poses victoriously as brutes struggle in web trap, text animations emphasize the moral",
+          "audio_direction": "Upbeat completion music with interactive call-to-action tone"
+        }
+      ],
+      "thumbnail_prompt": "8-bit pixel art of red/blue hero facing two green brutes in dramatic standoff, 'WHO WINS?' bold text, retro video game style, high contrast, action-packed composition",
+      "title_options": [
+        "Pixel Hero OUTSMARTS Two Giants! 🎮",
+        "8-bit Spider Saves the Day With BRAINS 💡"
+      ],
+      "tags": [
+        "#PixelArt",
+        "#MarvelGames",
+        "#SmartWins",
+        "#8bit",
+        "#UnderdogVictory"
+      ]
+    },
+    {
+      "skin_id": "SKIN-003",
+      "skin_name": "LEGO Marvel智慧对决",
+      "ip_universe": "Marvel",
+      "visual_style": "LEGO Style, blocky characters, vibrant colors, playful lighting, smooth animation",
+      "character_description": "red and blue suited hero with web abilities, green muscular giant, silver armored villain with repulsor beams",
+      "estimated_rpm": "$15-25",
+      "scenes": [
+        {
+          "scene_id": 1,
+          "timestamp": "0-3s",
+          "layer": "HOOK",
+          "narration_en": "A nimble web-slinger faces a colossal green giant - who will triumph in this impossible clash?",
+          "image_prompt": "LEGO style, dynamic low-angle shot of a red and blue suited hero with web abilities facing off against a massive green muscular giant in a city street, vibrant colors, dramatic lighting, suspenseful atmosphere, cinematic composition",
+          "video_prompt": "LEGO animation of hero and giant in tense standoff, camera circles around them, web lines glow",
+          "audio_direction": "Tense, suspenseful music with a deep bass rumble"
+        },
+        {
+          "scene_id": 2,
+          "timestamp": "3-9s",
+          "layer": "VALUE",
+          "narration_en": "The hero's webs are useless against raw power, and a silver armored foe joins the fray, making escape seem hopeless.",
+          "image_prompt": "LEGO style, wide shot showing hero's web attack being swatted away by green giant, while a silver armored villain with repulsor beams descends from above, chaotic city backdrop, action-packed",
+          "video_prompt": "Quick cuts of hero webbing giant, giant breaking free, armored villain landing with energy blast, hero dodging",
+          "audio_direction": "Fast-paced, intense music with clash sound effects"
+        },
+        {
+          "scene_id": 3,
+          "timestamp": "9-18s",
+          "layer": "VALUE",
+          "narration_en": "Cornered and outmatched, the hero's eyes light up with a clever idea - using the villains' strength against each other.",
+          "image_prompt": "LEGO style, close-up on hero's face showing fear turning to determination, green giant and silver villain looming menacingly in background, expressive blocky features, dramatic lighting",
+          "video_prompt": "Hero looks scared, then has a eureka moment, eyes glow, quick flash of plan visualization",
+          "audio_direction": "Music dips to suspenseful whisper, then rises with hopeful chime"
+        },
+        {
+          "scene_id": 4,
+          "timestamp": "18-25s",
+          "layer": "VALUE",
+          "narration_en": "With precise webs, the hero entangles both foes, causing them to collide in a spectacular clash of titans.",
+          "image_prompt": "LEGO style, high-angle action shot of hero shooting webs to trip green giant into silver villain, explosive collision with energy sparks and debris, vibrant colors, dynamic motion",
+          "video_prompt": "Hero swings, webs giant's leg, giant stumbles into villain, repulsor beams misfire, both villains crash together",
+          "audio_direction": "Music swells to triumphant, energetic climax with big impact sounds"
+        },
+        {
+          "scene_id": 5,
+          "timestamp": "25-33s",
+          "layer": "CLOSURE",
+          "narration_en": "Brains beat brawn every time! Who would you outsmart in a fight? Comment below!",
+          "image_prompt": "LEGO style, hero posing victoriously on a pile of defeated villains, thumbs-up gesture, bright sunny lighting, playful and celebratory mood, city skyline in background",
+          "video_prompt": "Hero stands triumphantly, winks at camera, text appears: 'Wisdom > Strength', end with call-to-action overlay",
+          "audio_direction": "Upbeat, victorious music with cheerful tone, fading out"
+        }
+      ],
+      "thumbnail_prompt": "LEGO style thumbnail, red and blue hero webbing a green giant and silver villain together in mid-collision, explosive action, vibrant colors, text: 'SMART VS STRONG - WHO WINS?'",
+      "title_options": [
+        "LEGO Hero Outsmarts Giants! 🧠🔥",
+        "Webs vs Muscle: The Ultimate Brain Battle"
+      ],
+      "tags": [
+        "#LEGOMarvel",
+        "#智慧胜利",
+        "#反转结局",
+        "#英雄智斗",
+        "#短视频"
+      ]
+    }
+  ],
+  "total": 3,
+  "source_kernel": {
+    "title": "RmCW0dEK-u4_transcript",
+    "platform": "YouTube Shorts",
+    "duration": "33",
+    "views": "0",
+    "url": ""
+  }
+}

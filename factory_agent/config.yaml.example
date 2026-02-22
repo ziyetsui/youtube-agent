@@ -1,0 +1,115 @@
+# ═══════════════════════════════════════════════════
+# 🏭 Factory Agent 配置文件
+# 视频生产流水线 — Sora 2 Pro Storyboard (Kie.ai) + FFmpeg
+# 接口文档: https://kie.ai/api-docs
+# ═══════════════════════════════════════════════════
+
+# ── API 密钥 ──────────────────────────────────────
+api_keys:
+  # Kie.ai API Key (图像生成 + Sora 2 视频生成，国内可直连)
+  # 获取: https://kie.ai/api-key
+  kie_api_key: ""
+  openai_api_key: ""        # 可选: DALL-E 图像生成 fallback (需梯子)
+
+  # TTS 备用方案 (Sora 2 native audio 优先)
+  fish_audio_api_key: ""    # Fish Audio (可选 fallback)
+
+  # YouTube 上传 (可选)
+  # YouTube API 使用 OAuth2, 不在这里配置 key
+  # 详见 youtube_uploader.py
+
+  # 飞书通知
+  feishu_webhook_url: ""
+
+# ── Kie.ai API 端点 (真实文档) ─────────────────────
+kie_api:
+  # 创建任务
+  create_url: ""
+  # 查询任务状态
+  query_url: ""
+
+# ── Sora 2 视频生成配置 ────────────────────────────
+video_generation:
+  model: ""  # 固定: Kie.ai Sora 2 Pro Storyboard
+
+  # n_frames: 视频时长 (只能是 "10" / "15" / "25"，单位秒)
+  # YouTube Shorts 建议: 15秒 (最佳效果)
+  default_n_frames: ""
+
+  # 竖屏 (YouTube Shorts 9:16)
+  aspect_ratio: ""  # portrait=竖屏 / landscape=横屏
+
+  # 国内访问用 oss (阿里云存储，速度更快)
+  upload_method: ""       # oss / s3
+
+  # 异步轮询配置
+  poll_interval_sec: 15     # 每15秒查一次 (Sora 2 通常需要 2-5 分钟)
+  max_poll_attempts: 40     # 最多等 10 分钟 (40 × 15s)
+
+  # 并发控制 (Sora 2 生成耗时长，不要太多并发)
+  max_concurrent_scenes: 3  # 同一个 skin 最多并发3个场景
+
+# ── 图像生成配置 (先生图再传给 Sora 做动画) ────────
+image_generation:
+  # Sora 2 Pro Storyboard 接收图像 URL 作为参考帧
+  # 工作流: image_prompt → 生成图片 → 上传 → 取得 URL → 传给 Sora
+  provider: ""           # kie / dalle
+  kie_model: ""             # Kie.ai 图像生成模型 (查阅 Kie.ai 图像 API)
+  dalle_model: ""   # DALL-E 3 fallback
+
+# ── Fallback 链 ────────────────────────────────────
+fallback:
+  # Sora 2 失败时的兜底: 用静态图像 + Ken Burns 效果制作伪视频
+  use_ken_burns_on_failure: true
+  # Ken Burns 参数
+  ken_burns_zoom_speed: 0.05  # 每秒缩放速度
+
+# ── TTS 配置 ─────────────────────────────────────
+tts:
+  # 优先使用 Sora 2 native audio (在 prompt 中描述声音)
+  # 如果需要单独 TTS，使用以下配置
+  provider: ""          # none / fish / macos
+  # none: 完全依赖 Sora 2 native audio
+  # fish: Fish Audio API
+  # macos: 系统 say 命令 (免费，音质一般)
+
+  fish_audio:
+    base_url: ""
+    voice_id: ""  # 英文男声
+    speed: 1.1
+
+# ── FFmpeg 合成配置 ────────────────────────────────
+ffmpeg:
+  output_resolution: ""   # 9:16 竖屏 (YouTube Shorts)
+  fps: 30
+  video_codec: ""
+  audio_codec: ""
+  crf: 23                  # 视频质量 (18=高质量, 28=小文件)
+  bgm_volume: 0.1          # 背景音乐音量 (0.0-1.0)
+  narration_volume: 1.0    # 旁白音量
+
+# ── 输出配置 ──────────────────────────────────────
+output:
+  base_dir: ""
+  # 目录结构:
+  # output/{video_id}_{skin_id}/
+  #   ├── scenes/          原始场景视频
+  #   ├── audio/           TTS 音频 (如果用)
+  #   ├── final.mp4        最终成片
+  #   ├── thumbnail.png    封面图
+  #   └── metadata.json    所有参数记录
+
+  keep_temp_files: false    # 合成后是否保留临时文件
+  push_to_feishu: true      # 完成后推送飞书通知
+
+# ── Prompt 增强配置 ───────────────────────────────
+prompt_enhancement:
+  # 在场景 prompt 末尾追加的全局风格词
+  # 用于保证跨场景的视觉一致性
+  global_suffix: ""
+  
+  # 在 HOOK 场景追加的强化钩子词
+  hook_suffix: ""
+  
+  # Native audio 指令 (让 Sora 2 自动生成音效)
+  audio_instruction: ""

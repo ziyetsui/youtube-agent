@@ -1,0 +1,516 @@
+{
+    "name": "📡 Scout Agent - YouTube 爆款皮囊日报",
+    "nodes": [
+        {
+            "parameters": {
+                "rule": {
+                    "interval": [
+                        {
+                            "field": "cronExpression",
+                            "expression": "0 8 * * *"
+                        }
+                    ]
+                }
+            },
+            "id": "scout-cron-trigger",
+            "name": "⏰ 每日8点触发",
+            "type": "n8n-nodes-base.scheduleTrigger",
+            "typeVersion": 1.2,
+            "position": [
+                0,
+                0
+            ],
+            "notes": "每天早上8点 (UTC+8) 自动触发扫描"
+        },
+        {
+            "parameters": {},
+            "id": "scout-manual-trigger",
+            "name": "🔧 手动触发 (测试用)",
+            "type": "n8n-nodes-base.manualTrigger",
+            "typeVersion": 1,
+            "position": [
+                0,
+                200
+            ]
+        },
+        {
+            "parameters": {
+                "jsCode": "// ═══════════════════════════════════════════\n// 📋 关键词矩阵配置\n// ═══════════════════════════════════════════\n\nconst IP_KEYWORDS = [\n  'Marvel', 'Spider-Man', 'Batman', 'Deadpool',\n  'Messi', 'Ronaldo', 'NBA',\n  'Harry Potter', 'Pokemon', 'Dragon Ball',\n  'Disney', 'Pixar', 'Minecraft',\n  'Taylor Swift', 'BTS',\n  'Squid Game', 'One Piece',\n  'Cat', 'Dog', 'Monkey'\n];\n\nconst STYLE_KEYWORDS = [\n  'Claymation', 'Clay Animation',\n  'Pixel Art', '8-bit',\n  'LEGO', 'LEGO style',\n  'Watercolor', 'Oil Painting',\n  'Chibi', 'Kawaii',\n  'Cyberpunk', 'Steampunk',\n  'Pixar style', 'Paper Craft'\n];\n\n// 生成搜索查询矩阵 (限制总数避免API超限)\nconst MAX_COMBOS = 25;\nconst queries = [];\nlet count = 0;\n\nfor (const ip of IP_KEYWORDS) {\n  if (count >= MAX_COMBOS) break;\n  for (const style of STYLE_KEYWORDS) {\n    if (count >= MAX_COMBOS) break;\n    queries.push({\n      query: `${ip} ${style} AI short`,\n      ip_keyword: ip,\n      style_keyword: style,\n      combo_key: `${ip} × ${style}`\n    });\n    count++;\n  }\n}\n\n// 添加宽泛搜索词 (Gary方法论)\nconst BROAD_QUERIES = [\n  'AI animation viral',\n  'clay animation funny',\n  'pixel art animation',\n  'LEGO animation short',\n  'satisfying AI art'\n];\n\nfor (const q of BROAD_QUERIES) {\n  queries.push({\n    query: q,\n    ip_keyword: 'Broad',\n    style_keyword: q,\n    combo_key: q\n  });\n}\n\nreturn queries.map(q => ({ json: q }));"
+            },
+            "id": "scout-keyword-matrix",
+            "name": "📋 关键词矩阵生成",
+            "type": "n8n-nodes-base.code",
+            "typeVersion": 2,
+            "position": [
+                300,
+                100
+            ]
+        },
+        {
+            "parameters": {
+                "batchSize": 1,
+                "options": {
+                    "reset": false
+                }
+            },
+            "id": "scout-batch-split",
+            "name": "🔄 分批处理",
+            "type": "n8n-nodes-base.splitInBatches",
+            "typeVersion": 3,
+            "position": [
+                500,
+                100
+            ],
+            "notes": "逐个处理搜索查询,避免API限流"
+        },
+        {
+            "parameters": {
+                "method": "GET",
+                "url": "https://www.googleapis.com/youtube/v3/search",
+                "sendQuery": true,
+                "queryParameters": {
+                    "parameters": [
+                        {
+                            "name": "part",
+                            "value": "snippet"
+                        },
+                        {
+                            "name": "q",
+                            "value": "={{ $json.query }}"
+                        },
+                        {
+                            "name": "type",
+                            "value": "video"
+                        },
+                        {
+                            "name": "order",
+                            "value": "viewCount"
+                        },
+                        {
+                            "name": "maxResults",
+                            "value": "5"
+                        },
+                        {
+                            "name": "publishedAfter",
+                            "value": "={{ new Date(Date.now() - 72*60*60*1000).toISOString() }}"
+                        },
+                        {
+                            "name": "videoDuration",
+                            "value": "short"
+                        },
+                        {
+                            "name": "regionCode",
+                            "value": "US"
+                        },
+                        {
+                            "name": "key",
+                            "value": "={{ $credentials.youtubeApiKey }}"
+                        }
+                    ]
+                },
+                "options": {
+                    "timeout": 10000
+                }
+            },
+            "id": "scout-yt-search",
+            "name": "📡 YouTube 搜索",
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.2,
+            "position": [
+                700,
+                100
+            ],
+            "notes": "YouTube Data API v3 - search.list\n每次调用消耗 100 units\n日限额 10,000 units",
+            "onError": "continueRegularOutput"
+        },
+        {
+            "parameters": {
+                "jsCode": "// 提取视频ID并获取统计数据\nconst items = $input.first().json.items || [];\nconst comboKey = $('📋 关键词矩阵生成').first().json.combo_key;\n\nif (items.length === 0) {\n  return [{ json: { combo_key: comboKey, videos: [], has_results: false } }];\n}\n\nconst videos = items.map(item => ({\n  video_id: item.id?.videoId || '',\n  title: item.snippet?.title || '',\n  channel: item.snippet?.channelTitle || '',\n  published_at: item.snippet?.publishedAt || '',\n  thumbnail: item.snippet?.thumbnails?.high?.url || '',\n  url: `https://youtube.com/shorts/${item.id?.videoId || ''}`\n}));\n\nreturn [{ json: { \n  combo_key: comboKey,\n  video_ids: videos.map(v => v.video_id).filter(Boolean).join(','),\n  videos: videos,\n  has_results: true\n} }];"
+            },
+            "id": "scout-extract-ids",
+            "name": "🔍 提取视频ID",
+            "type": "n8n-nodes-base.code",
+            "typeVersion": 2,
+            "position": [
+                900,
+                100
+            ]
+        },
+        {
+            "parameters": {
+                "conditions": {
+                    "boolean": [
+                        {
+                            "value1": "={{ $json.has_results }}",
+                            "value2": true
+                        }
+                    ]
+                }
+            },
+            "id": "scout-has-results-check",
+            "name": "❓ 有结果?",
+            "type": "n8n-nodes-base.if",
+            "typeVersion": 2,
+            "position": [
+                1100,
+                100
+            ]
+        },
+        {
+            "parameters": {
+                "method": "GET",
+                "url": "https://www.googleapis.com/youtube/v3/videos",
+                "sendQuery": true,
+                "queryParameters": {
+                    "parameters": [
+                        {
+                            "name": "part",
+                            "value": "statistics,contentDetails"
+                        },
+                        {
+                            "name": "id",
+                            "value": "={{ $json.video_ids }}"
+                        },
+                        {
+                            "name": "key",
+                            "value": "={{ $credentials.youtubeApiKey }}"
+                        }
+                    ]
+                },
+                "options": {
+                    "timeout": 10000
+                }
+            },
+            "id": "scout-yt-stats",
+            "name": "📊 获取播放统计",
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.2,
+            "position": [
+                1300,
+                0
+            ],
+            "notes": "YouTube Data API v3 - videos.list\n获取播放量、点赞数等",
+            "onError": "continueRegularOutput"
+        },
+        {
+            "parameters": {
+                "jsCode": "// 合并搜索结果和统计数据\nconst searchData = $('🔍 提取视频ID').first().json;\nconst statsItems = $input.first().json.items || [];\nconst comboKey = searchData.combo_key;\nconst searchVideos = searchData.videos;\n\n// 创建统计数据映射\nconst statsMap = {};\nfor (const item of statsItems) {\n  const stats = item.statistics || {};\n  statsMap[item.id] = {\n    views: parseInt(stats.viewCount || '0'),\n    likes: parseInt(stats.likeCount || '0'),\n    comments: parseInt(stats.commentCount || '0'),\n    duration: item.contentDetails?.duration || ''\n  };\n}\n\n// 合并数据\nconst enrichedVideos = searchVideos.map(v => {\n  const stats = statsMap[v.video_id] || { views: 0, likes: 0, comments: 0 };\n  const engagement = stats.views > 0 \n    ? ((stats.likes + stats.comments) / stats.views * 100).toFixed(2)\n    : '0';\n  return {\n    ...v,\n    ...stats,\n    engagement_rate: parseFloat(engagement)\n  };\n}).sort((a, b) => b.views - a.views);\n\nconst topViews = enrichedVideos[0]?.views || 0;\n\nreturn [{ json: {\n  combo_key: comboKey,\n  videos: enrichedVideos,\n  top_views: topViews,\n  avg_views: Math.round(enrichedVideos.reduce((s, v) => s + v.views, 0) / (enrichedVideos.length || 1)),\n  video_count: enrichedVideos.length\n} }];"
+            },
+            "id": "scout-merge-stats",
+            "name": "🔗 合并统计数据",
+            "type": "n8n-nodes-base.code",
+            "typeVersion": 2,
+            "position": [
+                1500,
+                0
+            ]
+        },
+        {
+            "parameters": {
+                "options": {}
+            },
+            "id": "scout-wait",
+            "name": "⏳ 防限流等待",
+            "type": "n8n-nodes-base.wait",
+            "typeVersion": 1.1,
+            "position": [
+                1700,
+                100
+            ],
+            "webhookId": "scout-wait-webhook",
+            "notes": "等待1秒,避免YouTube API限流"
+        },
+        {
+            "parameters": {
+                "aggregate": "aggregateAllItemData",
+                "destinationFieldName": "all_results",
+                "include": "allFieldsExcept",
+                "fieldsToExclude": ""
+            },
+            "id": "scout-aggregate",
+            "name": "📦 汇总所有结果",
+            "type": "n8n-nodes-base.aggregate",
+            "typeVersion": 1,
+            "position": [
+                1900,
+                100
+            ],
+            "notes": "将所有搜索结果汇总为一个数据包"
+        },
+        {
+            "parameters": {
+                "jsCode": "// 整理汇总数据,准备给LLM分析\nconst allResults = $input.first().json.all_results || [];\n\n// 按 top_views 排序\nconst sorted = allResults\n  .filter(r => r.video_count > 0)\n  .sort((a, b) => b.top_views - a.top_views);\n\n// 生成摘要 (限制大小,避免Token过多)\nconst summary = sorted.slice(0, 15).map(r => ({\n  combo: r.combo_key,\n  top_views: r.top_views,\n  avg_views: r.avg_views,\n  count: r.video_count,\n  top_3: r.videos.slice(0, 3).map(v => ({\n    title: v.title?.substring(0, 80),\n    views: v.views,\n    engagement: v.engagement_rate,\n    url: v.url\n  }))\n}));\n\nconst totalVideos = allResults.reduce((s, r) => s + r.video_count, 0);\n\nreturn [{ json: {\n  scan_summary: summary,\n  total_combos_scanned: allResults.length,\n  total_videos_found: totalVideos,\n  combos_with_results: sorted.length,\n  scan_timestamp: new Date().toISOString()\n} }];"
+            },
+            "id": "scout-prepare-llm",
+            "name": "📝 准备LLM分析数据",
+            "type": "n8n-nodes-base.code",
+            "typeVersion": 2,
+            "position": [
+                2100,
+                100
+            ]
+        },
+        {
+            "parameters": {
+                "model": "gpt-4o",
+                "messages": {
+                    "values": [
+                        {
+                            "role": "system",
+                            "content": "# 🎯 Role: YouTube AI短视频市场分析师\n\n你是一位 YouTube Shorts AI 内容市场分析师。根据扫描数据,为AI短视频批量生产团队提供市场情报。\n\n## 分析维度\n1. 热度评分 (0-100): YouTube播放量(40%) + 增长趋势(30%) + 新鲜度(20%) + 差异化潜力(10%)\n2. 竞争度: 低(<50条AI视频) / 中(50-200) / 高(>200)\n3. RPM预估: 英语$8-17, 德语$8-15, 西语~$1.5, 印地$0.3-1\n4. 行动: 🟢立即执行(热度≥80+竞争≤中) / 🟡观察(60-80) / 🔴放弃(<60+竞争高)\n\n## 输出要求\n必须输出 JSON 格式,包含:\n- report_date, market_summary\n- top_recommendations (数组, 每项含: rank, combo, trend_score, competition, estimated_rpm, action, rationale, suggested_angle, voice_recommendation, target_regions, reference_videos)\n- emerging_trends (数组)\n- warnings (数组)"
+                        },
+                        {
+                            "role": "user",
+                            "content": "=请分析以下YouTube扫描数据,生成今日爆款皮囊分析报告:\n\n{{ JSON.stringify($json.scan_summary, null, 2) }}\n\n扫描统计:\n- 扫描组合数: {{ $json.total_combos_scanned }}\n- 有结果的组合: {{ $json.combos_with_results }}\n- 发现视频总数: {{ $json.total_videos_found }}\n- 扫描时间: {{ $json.scan_timestamp }}\n\n请输出完整JSON分析报告。"
+                        }
+                    ]
+                },
+                "options": {
+                    "temperature": 0.3,
+                    "maxTokens": 4000,
+                    "responseFormat": "json"
+                }
+            },
+            "id": "scout-llm-analysis",
+            "name": "🧠 LLM 智能分析",
+            "type": "@n8n/n8n-nodes-langchain.openAi",
+            "typeVersion": 1.4,
+            "position": [
+                2300,
+                100
+            ],
+            "notes": "使用 GPT-4o 分析扫描数据\n生成结构化推荐报告\n预估成本: ~$0.05/次"
+        },
+        {
+            "parameters": {
+                "jsCode": "// 将LLM输出格式化为飞书消息\nlet analysis;\ntry {\n  analysis = typeof $json.text === 'string' ? JSON.parse($json.text) : $json.text;\n} catch (e) {\n  analysis = { report_date: new Date().toISOString().split('T')[0], market_summary: '分析解析失败', top_recommendations: [], emerging_trends: [], warnings: [] };\n}\n\nconst recs = analysis.top_recommendations || [];\nconst date = analysis.report_date || new Date().toISOString().split('T')[0];\n\n// 构建 Markdown 报告\nlet md = `# 🔥 今日爆款皮囊分析报告 | ${date}\\n\\n`;\nmd += `> 📡 Scout Agent 自动生成\\n\\n`;\nmd += `## 📊 市场概览\\n${analysis.market_summary || '暂无'}\\n\\n`;\n\nmd += `## 🏆 Top ${recs.length} 推荐\\n\\n`;\nmd += `| # | 组合 | 热度 | 竞争 | RPM | 行动 |\\n`;\nmd += `|:--|:-----|:----:|:----:|:---:|:----:|\\n`;\nfor (const r of recs) {\n  md += `| ${r.rank} | **${r.combo}** | ${r.trend_score} | ${r.competition} | ${r.estimated_rpm} | ${r.action} |\\n`;\n}\nmd += `\\n`;\n\n// 详细分析 Top 3\nfor (const r of recs.slice(0, 3)) {\n  md += `### 📌 #${r.rank} ${r.combo}\\n`;\n  md += `- **理由**: ${r.rationale || '-'}\\n`;\n  md += `- **角度**: ${r.suggested_angle || '-'}\\n`;\n  md += `- **配音**: ${r.voice_recommendation || '-'}\\n`;\n  md += `- **地区**: ${(r.target_regions || []).join(', ')}\\n\\n`;\n}\n\n// 趋势 & 警示\nconst trends = analysis.emerging_trends || [];\nif (trends.length) {\n  md += `## 🌱 新兴趋势\\n`;\n  for (const t of trends) md += `- ${t}\\n`;\n  md += `\\n`;\n}\n\nconst warns = analysis.warnings || [];\nif (warns.length) {\n  md += `## ⚠️ 风险警示\\n`;\n  for (const w of warns) md += `- ${w}\\n`;\n}\n\nreturn [{ json: {\n  report_markdown: md,\n  analysis_json: analysis,\n  report_date: date\n} }];"
+            },
+            "id": "scout-format-report",
+            "name": "📝 格式化报告",
+            "type": "n8n-nodes-base.code",
+            "typeVersion": 2,
+            "position": [
+                2500,
+                100
+            ]
+        },
+        {
+            "parameters": {
+                "method": "POST",
+                "url": "={{ $credentials.feishuWebhookUrl }}",
+                "sendBody": true,
+                "specifyBody": "json",
+                "jsonBody": "={\n  \"msg_type\": \"interactive\",\n  \"card\": {\n    \"config\": { \"wide_screen_mode\": true },\n    \"header\": {\n      \"title\": { \"tag\": \"plain_text\", \"content\": \"🔥 今日爆款皮囊分析报告 | {{ $json.report_date }}\" },\n      \"template\": \"red\"\n    },\n    \"elements\": [\n      {\n        \"tag\": \"markdown\",\n        \"content\": {{ JSON.stringify($json.report_markdown.substring(0, 4000)) }}\n      }\n    ]\n  }\n}",
+                "options": {
+                    "timeout": 10000
+                }
+            },
+            "id": "scout-feishu-push",
+            "name": "📤 飞书推送",
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.2,
+            "position": [
+                2700,
+                0
+            ],
+            "notes": "推送报告到飞书群机器人\n需配置 Webhook URL",
+            "onError": "continueRegularOutput"
+        },
+        {
+            "parameters": {
+                "jsCode": "// 最终输出: 报告 + 统计\nconst report = $('📝 格式化报告').first().json;\nconst scanStats = $('📝 准备LLM分析数据').first().json;\n\nreturn [{ json: {\n  status: '✅ Scout Agent 任务完成',\n  report_date: report.report_date,\n  scan_stats: {\n    combos_scanned: scanStats.total_combos_scanned,\n    videos_found: scanStats.total_videos_found,\n    combos_with_results: scanStats.combos_with_results\n  },\n  report_markdown: report.report_markdown,\n  analysis: report.analysis_json\n} }];"
+            },
+            "id": "scout-final-output",
+            "name": "✅ 完成",
+            "type": "n8n-nodes-base.code",
+            "typeVersion": 2,
+            "position": [
+                2700,
+                200
+            ]
+        }
+    ],
+    "connections": {
+        "⏰ 每日8点触发": {
+            "main": [
+                [
+                    {
+                        "node": "📋 关键词矩阵生成",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "🔧 手动触发 (测试用)": {
+            "main": [
+                [
+                    {
+                        "node": "📋 关键词矩阵生成",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "📋 关键词矩阵生成": {
+            "main": [
+                [
+                    {
+                        "node": "🔄 分批处理",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "🔄 分批处理": {
+            "main": [
+                [
+                    {
+                        "node": "📡 YouTube 搜索",
+                        "type": "main",
+                        "index": 0
+                    }
+                ],
+                [
+                    {
+                        "node": "📦 汇总所有结果",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "📡 YouTube 搜索": {
+            "main": [
+                [
+                    {
+                        "node": "🔍 提取视频ID",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "🔍 提取视频ID": {
+            "main": [
+                [
+                    {
+                        "node": "❓ 有结果?",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "❓ 有结果?": {
+            "main": [
+                [
+                    {
+                        "node": "📊 获取播放统计",
+                        "type": "main",
+                        "index": 0
+                    }
+                ],
+                [
+                    {
+                        "node": "🔄 分批处理",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "📊 获取播放统计": {
+            "main": [
+                [
+                    {
+                        "node": "🔗 合并统计数据",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "🔗 合并统计数据": {
+            "main": [
+                [
+                    {
+                        "node": "🔄 分批处理",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "📦 汇总所有结果": {
+            "main": [
+                [
+                    {
+                        "node": "📝 准备LLM分析数据",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "📝 准备LLM分析数据": {
+            "main": [
+                [
+                    {
+                        "node": "🧠 LLM 智能分析",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "🧠 LLM 智能分析": {
+            "main": [
+                [
+                    {
+                        "node": "📝 格式化报告",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "📝 格式化报告": {
+            "main": [
+                [
+                    {
+                        "node": "📤 飞书推送",
+                        "type": "main",
+                        "index": 0
+                    },
+                    {
+                        "node": "✅ 完成",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    },
+    "settings": {
+        "executionOrder": "v1",
+        "saveManualExecutions": true,
+        "callerPolicy": "workflowsFromSameOwner",
+        "errorWorkflow": ""
+    },
+    "staticData": null,
+    "tags": [
+        {
+            "name": "Scout Agent"
+        },
+        {
+            "name": "YouTube"
+        },
+        {
+            "name": "自动化"
+        }
+    ],
+    "triggerCount": 2
+}

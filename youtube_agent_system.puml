@@ -1,0 +1,168 @@
+@startuml YouTube批量AI短视频Multi-Agent生产系统
+!theme plain
+skinparam backgroundColor #FEFEFE
+skinparam packageBackgroundColor #F5F5F5
+skinparam componentBackgroundColor #E3F2FD
+skinparam activityBackgroundColor #E8F5E9
+skinparam activityBorderColor #388E3C
+skinparam noteBorderColor #1976D2
+skinparam noteBackgroundColor #FFFDE7
+skinparam ArrowColor #37474F
+skinparam defaultFontSize 13
+
+title 🏭 YouTube 批量 AI 短视频 Multi-Agent 生产系统\n金阳计划 (Project Golden Sun) v1.0
+
+|🧠 指挥中心 (飞书多维表格)|
+start
+:📋 飞书多维表格 - 指挥部;
+note right
+  列A: 爆款内核库
+  列B: 40种皮囊组合
+  列C: 视频链接/状态
+  列D: 数据表现/RPM
+end note
+
+|📡 Scout Agent (市场嗅探)|
+:⏰ 每日 08:00 自动触发;
+
+fork
+  :Google Trends API\n全球热度趋势扫描;
+fork again
+  :YouTube Data API v3\n短视频播放量突增检测;
+fork again
+  :TikTok Creative Center\n全球短视频趋势;
+fork again
+  :Ahrefs/SEMrush\n关键词搜索量监控;
+end fork
+
+:🧠 LLM 智能分析\n热度评分 + 竞争度判断;
+
+:📊 输出《今日爆款皮囊分析报告》\nTop 5 IP × 风格 组合推荐;
+note right
+  #1 Marvel × Claymation (热度92)
+  #2 Messi × Pixel Art (热度87)
+  #3 Pokemon × Watercolor (热度84)
+  ...
+end note
+
+|🏛️ Architect Agent (核心大脑)|
+partition "Phase 1: 爆款解构" {
+  :📹 输入：真人爆款视频链接;
+  
+  :🎙️ Whisper 转录\n视频 → 逐字稿 (含时间戳);
+  
+  :🧠 爆款内核解构引擎;
+  note right
+    三层七段式拆解:
+    ─────────────────
+    钩子层 (0-3s): 情绪触发器
+    价值层 (3-45s): 3秒原子节奏
+    闭合层 (45-60s): 互动驱动力
+  end note
+  
+  :📄 输出 story_kernel JSON\n一句话内核 + 结构蓝图 + 情绪曲线;
+}
+
+partition "Phase 2: 换皮裂变" {
+  :🔄 换皮裂变引擎;
+  note right
+    输入: story_kernel
+    维度1: IP宇宙 (18+)
+    维度2: 视觉风格 (14+)
+    维度3: 场景迁移 (6+)
+    ─────────────────
+    输出: 40个独立版本
+    每版含完整AI Prompt
+  end note
+  
+  :📊 输出 40 个结构化脚本\n含: 场景Prompt + 配音稿 + 缩略图;
+  :✅ 质量检查 (QA Checklist);
+  note right
+    □ 钩子力度 ≥ 原版
+    □ 3秒节奏一致
+    □ 角色视觉一致性
+    □ AI Prompt可执行性
+    □ 标题CTR优化
+  end note
+}
+
+:📋 写入飞书多维表格;
+
+|🏭 Factory Agent (生产流水线)|
+:📋 从飞书读取脚本;
+
+:🔄 n8n Loop: 遍历所有场景;
+
+fork
+  :🖼️ 图像生成\nMidjourney/DALL-E 3;
+  note right: $0.05-0.10/张
+fork again
+  :🎬 视频生成\nRunway Gen-3/Kling;
+  note right: $0.10-0.30/段
+fork again
+  :🔊 语音合成\nElevenLabs;
+  note right: $0.01-0.05/条
+end fork
+
+:📦 FFmpeg 后期合成\n视频拼接 + 配音混合 + 字幕叠加;
+
+:🖼️ 缩略图生成;
+
+:✅ 成品视频 + 缩略图 + 元数据;
+note right
+  单视频成本: ~$2.15
+  日产40条: ~$86
+  月成本: ~$2,580
+end note
+
+|📤 Distribution Agent (分发矩阵)|
+:📊 矩阵分发策略;
+note right
+  Tier 1: 5个主力号 (2条/日)
+  Tier 2: 15个成长号 (3条/日)
+  Tier 3: 30个测试号 (1条/日)
+end note
+
+fork
+  :YouTube API 批量上传\n定时发布 (美区高峰时段);
+fork again
+  :A/B 测试\n缩略图×3 + 标题×3;
+end fork
+
+:📤 50个账号草稿箱;
+
+|📊 Analytics Agent (数据回流)|
+:📈 每日数据收集;
+
+fork
+  :播放量/CTR/留存曲线;
+fork again
+  :RPM/收入数据;
+fork again
+  :互动率/评论分析;
+end fork
+
+:🧠 LLM 分析 + 自动优化;
+note right
+  IF 3秒留存 < 70%
+    → 通知Architect重写钩子
+  IF RPM > $15
+    → Scout 追踪同类
+  IF 皮囊连续3条 < 1K
+    → 停止使用该皮囊
+end note
+
+:📊 写入飞书数据看板;
+:🔄 反哺 Scout + Architect;
+
+|🧠 指挥中心 (飞书多维表格)|
+:📋 全局数据看板更新;
+note right
+  月收入目标: $32,000+
+  年目标: ¥217万+
+  净利率: ~78%
+end note
+
+stop
+
+@enduml

@@ -1,0 +1,62 @@
+{
+    "skins": [
+        {
+            "skin_id": "SKIN-001",
+            "skin_name": "科技蛋变身 — 婴儿变富翁",
+            "ip_universe": "Tech Expo Viral",
+            "visual_style": "Photorealistic cinematic, 4K tech expo atmosphere",
+            "character_description": "South Asian infant in blue onesie, professional woman in beige suit, young man in navy blazer holding dollar bills, giant glossy white egg pod",
+            "scenes": [
+                {
+                    "scene_id": 1,
+                    "timestamp": "0-3s",
+                    "layer": "HOOK",
+                    "narration_zh": "把宝宝放进这个神秘的科技蛋里...",
+                    "narration_en": "Place the baby into this mysterious tech egg pod...",
+                    "image_prompt": "Photorealistic cinematic medium-wide shot, a professional woman in a beige business suit carefully lowers an adorable South Asian infant in a light blue onesie into a large glossy white egg-shaped pod with LED lights. Crowded tech exhibition hall background with people filming smartphones. 4K detail, sharp cinematic focus, professional studio lighting.",
+                    "video_prompt": "Fixed camera medium-wide shot, a professional woman in a beige suit carefully lowers an infant in a blue onesie into a large glossy white egg-shaped pod. The woman leans down to kiss the baby's forehead. Background features a crowded tech exhibition hall with people filming on smartphones. Photorealistic cinematic style, 4K detail. Front 2 seconds: lowering the baby into the seat. Back 1 second: the woman kisses the baby and pulls back. 视频画面连贯，流畅，符合现实运动规则，不要出现其他角色，保持角色表情自然真实"
+                },
+                {
+                    "scene_id": 2,
+                    "timestamp": "3-5s",
+                    "layer": "VALUE",
+                    "narration_zh": "舱门关闭，奇迹即将发生。",
+                    "narration_en": "The pod seals shut, a miracle is about to happen.",
+                    "image_prompt": "Photorealistic cinematic close-up shot of a large glossy white egg-shaped pod with smooth mechanical lid beginning to close. Center LED light visible, transitions from green to red. Crowded tech expo crowd background blurred, people holding phones. 4K sharp focus, high-tech lighting.",
+                    "video_prompt": "Fixed camera shot, the top lid of the white egg pod moves downward smoothly to seal the baby inside. A small circular LED light on the center of the egg turns from green to red. The crowd in the background remains focused, holding up phones. Photorealistic cinematic style, high-tech lighting. Front 1 second: the lid starts closing. Back 1 second: the lid seals completely and the red light glows. 视频画面连贯，流畅，符合现实运动规则，不要出现其他角色，保持角色表情自然真实"
+                },
+                {
+                    "scene_id": 3,
+                    "timestamp": "5-8s",
+                    "layer": "CLOSURE",
+                    "narration_zh": "转眼间，宝宝变成了亿万富翁！",
+                    "narration_en": "In an instant, the baby has become a millionaire!",
+                    "image_prompt": "Photorealistic cinematic fixed camera shot, a young South Asian man with short dark hair wearing a navy blue blazer over a white turtleneck sits confidently inside a glossy white egg pod with its lid open. He holds thick fans of $100 dollar bills in both hands with a wide confident smile. Excited crowd behind him holding phones higher. 4K resolution, vibrant cinematic lighting.",
+                    "video_prompt": "Fixed camera shot, the white egg pod's lid slides upward to reveal a young South Asian man in a blazer and white turtleneck sitting where the baby was. The man is holding thick fans of $100 bills in both hands. He looks directly at the camera with a confident, wide smile. The crowd behind him raises their phones higher in excitement. Photorealistic cinematic style, 4K resolution. Front 1.5 seconds: the lid opens. Back 1.5 seconds: the man presents the money and smiles at the lens. 视频画面连贯，流畅，符合现实运动规则，不要出现其他角色，保持角色表情自然真实"
+                }
+            ],
+            "thumbnail_prompt": "Photorealistic cinematic 9:16 portrait, split composition: left side shows adorable baby in blue onesie, right side shows confident young man holding dollar bills, center shows the white glowing egg pod, dramatic tech expo lighting, 4K detail",
+            "title_options": [
+                "Baby goes in, MILLIONAIRE comes out! 💰🥚",
+                "This tech egg TRANSFORMS babies into RICH adults 😱",
+                "The most INSANE tech demo ever! 🤯"
+            ],
+            "tags": [
+                "#shorts",
+                "#ai",
+                "#tech",
+                "#transformation",
+                "#viral",
+                "#funny",
+                "#wow"
+            ]
+        }
+    ],
+    "total": 1,
+    "source_kernel": {
+        "title": "egg_transformation",
+        "platform": "YouTube Shorts",
+        "duration": "8",
+        "theme": "baby-to-rich-adult transformation via tech pod"
+    }
+}

@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-02-22T21:13:38.068815",
+  "model": "sora-2-pro-storyboard",
+  "skin_id": "SKIN-001",
+  "skin_name": "[示例] Marvel - Spider-Man × Claymation",
+  "ip_universe": "Marvel - Spider-Man",
+  "visual_style": "Claymation",
+  "title_options": [
+    "Marvel - Spider-Man Gets EPIC Makeover! 🔥"
+  ],
+  "tags": [
+    "#marvel",
+    "#claymation",
+    "#shorts"
+  ],
+  "stats": {
+    "total_scenes": 1,
+    "success": 0,
+    "failed": 1
+  },
+  "scenes": [
+    {
+      "scene_id": 1,
+      "layer": "HOOK",
+      "timestamp": "0-3s",
+      "video_prompt": "Narration: \"Example narration\". Character animation in Claymation style, 3 seconds",
+      "local_video": null,
+      "status": "failed"
+    }
+  ]
+}
